@@ -166,6 +166,43 @@
   color: rgba(255, 190, 185, 0.90);
 }
 
+/* ── "New in …" line (root key tips, after an update) ─────── */
+.alt-keys-news {
+  background: rgba(26, 27, 30, 0.94);
+  border: 1px solid rgba(52, 168, 83, 0.55);
+  border-radius: 8px;
+  color: #81c995;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  text-align: center;
+}
+
+/* ── Review request card (nudges.js) ─────────────────────── */
+#sheetcuts-nudge {
+  position: fixed;
+  right: 24px;
+  bottom: 52px;
+  z-index: 9998;               /* under the key tips */
+  max-width: 300px;
+  background: rgba(26, 27, 30, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #ffffff;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.40));
+}
+#sheetcuts-nudge p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+#sheetcuts-nudge div {
+  display: flex;
+  gap: 8px;
+}
+
 /* ── Trial countdown banner ──────────────────────────────── */
 /* Dark base like the hint pill — a see-through yellow washed out over the
    white grid. */

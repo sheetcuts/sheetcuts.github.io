@@ -47,7 +47,7 @@ const Customs = (() => {
   // After the 14-day trial an account keeps every command except these — the
   // analyst toolkit — plus the Quick Access Toolbar and custom shortcuts,
   // which are Pro as a whole (content.js gates those by where a key came from).
-  const PRO_PREFIXES = ['paste.', 'whatif.', 'cycle.', 'autocolor.', 'swap.'];
+  const PRO_PREFIXES = ['paste.', 'whatif.', 'cycle.', 'autocolor.', 'swap.', 'size.'];
   const PRO_ACTIONS = new Set([
     'trace.precedents', 'trace.dependents',            // formula auditing
     'copy.picture',
