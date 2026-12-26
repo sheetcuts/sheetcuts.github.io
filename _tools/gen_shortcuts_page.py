@@ -103,6 +103,11 @@ def count_leaves(children):
     return n
 
 
+def count_free(children):
+    return sum((0 if is_pro(n['action']) else 1) if 'action' in n else count_free(n.get('children') or {})
+               for n in children.values())
+
+
 def esc(s):
     return html.escape(s, quote=False)
 
@@ -231,12 +236,11 @@ def main():
               '        <div class="app-icon slides">S</div>',
               '        <div>',
               '          <h2>Google Slides</h2>',
-              '          <p>%d shortcuts &mdash; Home tab (Alt+H), plus Alt+1–9 Quick Access</p>' % n_slides,
+              '          <p>%d shortcuts &mdash; PowerPoint&rsquo;s ribbon keys across every tab, plus Alt+1–9 Quick Access</p>' % n_slides,
               '        </div>',
               '      </div>', '']
     block += tab_groups(slides)
-    block += ['      <p class="shortcuts-coming-soon">Insert, Design, Transitions, Animations &amp; more tabs are in active development.</p>',
-              '', '    </div>', '',
+    block += ['    </div>', '',
               '    <!-- ── Google Docs ────────────────────────────────────────────── -->',
               '    <div class="shortcuts-page-section" id="docs">', '',
               '      <div class="shortcuts-app-header">',
@@ -261,13 +265,24 @@ def main():
     s = re.sub(r'\d+ Sheets shortcuts, \d+ Slides shortcuts and \d+ Docs shortcuts', '%d Sheets shortcuts, %d Slides shortcuts and %d Docs shortcuts' % (n_sheets, n_slides, n_docs), s)
     io.open(page, 'w', encoding='utf-8').write(s)
 
+    free_slides = count_free(slides)
     for name in ('index.html', 'alternatives.html'):
         p = os.path.join(SITE, name)
         t = io.open(p, encoding='utf-8').read()
         t = re.sub(r'\b\d+ shortcuts across (seven|all seven|all seven Sheets) ribbon tabs', lambda m: '%d shortcuts across %s ribbon tabs' % (n_sheets, m.group(1)), t)
         t = re.sub(r'\(\d+ shortcuts\)', '(%d shortcuts)' % n_sheets, t)
         t = re.sub(r'\b\d+ in (Google )?Slides', lambda m: '%d in %sSlides' % (n_slides, m.group(1) or ''), t)
-        t = re.sub(r'currently has \d+ shortcuts', 'currently has %d shortcuts' % n_slides, t)
+        t = re.sub(r'\bSlides has \d+\b', 'Slides has %d' % n_slides, t)
+        # Slides: free/Pro split.  "134 in Sheets, N in Slides, and all" lists the free plan.
+        t = re.sub(r'(\b\d+ in (?:Google )?Sheets, )\d+( in (?:Google )?Slides, and all)', lambda m: '%s%d%s' % (m.group(1), free_slides, m.group(2)), t)
+        t = re.sub(r'\b\d+ free, \d+ on Pro\b', '%d free, %d on Pro' % (free_slides, n_slides - free_slides), t)
+        t = re.sub(r'\b\d+ in total, \d+ on the free plan and \d+ on Pro\b', '%d in total, %d on the free plan and %d on Pro' % (n_slides, free_slides, n_slides - free_slides), t)
+        t = re.sub(r'\b\d+ Google Slides shortcuts', '%d Google Slides shortcuts' % free_slides, t)
+        t = re.sub(r'Google Slides \(\d+\)', 'Google Slides (%d)' % n_slides, t)
+        # The all-apps total: "N shortcuts in total" says what it was, then every N follows.
+        old = re.search(r'\b(\d+) shortcuts in total', t)
+        if old:
+            t = re.sub(r'\b%s\b' % old.group(1), str(n_sheets + n_slides + n_docs), t)
         io.open(p, 'w', encoding='utf-8').write(t)
 
     print('Sheets: %d shortcuts, Slides: %d, Docs: %d — shortcuts.html, index.html, alternatives.html updated' % (n_sheets, n_slides, n_docs))

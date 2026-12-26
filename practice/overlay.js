@@ -39,8 +39,9 @@ const Overlay = (() => {
    * @param {string|null} status   - License status; 'needs_auth' shows sign-in banner.
    * @param {Object|null} plan     - Free plan: { free: true, kind } — Pro keys get a
    *                                 PRO tag and the footer says how to upgrade.
+   * @param {string|null} news     - One "New in …" line above the hint (nudges.js).
    */
-  function show(children, keyPath = [], daysLeft = null, status = null, plan = null) {
+  function show(children, keyPath = [], daysLeft = null, status = null, plan = null, news = null) {
     const free = !!(plan && plan.free);
     clearTimeout(noticeTimer);
     const el = getContainer();
@@ -112,6 +113,13 @@ const Overlay = (() => {
 
     el.appendChild(row);
 
+    if (news) {
+      const line = document.createElement('div');
+      line.className = 'alt-keys-news';
+      line.textContent = news;
+      el.appendChild(line);
+    }
+
     // ── Hint (root level also says where Quick Access / custom keys live)
     const hint = document.createElement('div');
     hint.className = 'alt-keys-hint';
@@ -154,14 +162,15 @@ const Overlay = (() => {
    * Blocks all shortcut usage until they sign in.
    *
    * @param {Function}    onSignIn - Async callback triggered when user clicks sign-in button
-   * @param {string|null} note     - Optional line under the button (e.g. sign-in didn't finish)
+   * @param {string|null} note     - Optional line under the button (e.g. sign-in didn't work)
+   * @param {boolean}     retry    - Sign-in just failed: the button reads "Try again"
    */
-  function showSignIn(onSignIn, note = null) {
+  function showSignIn(onSignIn, note = null, retry = false) {
     const { card, btnRow } = lockoutCard(
       'Welcome to SheetCuts',
       'Sign in with your Google account to start a free 14-day trial of SheetCuts Pro. After that the everyday shortcuts stay free — no credit card needed.');
 
-    const signInBtn = button('Sign in with Google', true, async () => {
+    const signInBtn = button(retry ? 'Try again' : 'Sign in with Google', true, async () => {
       signInBtn.textContent = 'Signing in…';
       signInBtn.disabled = true;
       await onSignIn();

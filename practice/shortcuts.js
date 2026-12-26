@@ -251,7 +251,6 @@ const SHEETS_SHORTCUT_TREE = {
       },
     },
   },
-  P: { key: 'P', label: 'P', description: 'Page Layout', children: {} },
   // ── M: Formulas tab ──────────────────────────────────────────────────────
   M: {
     key: 'M', label: 'M', description: 'Formulas',
