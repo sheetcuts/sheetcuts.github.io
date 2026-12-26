@@ -892,3 +892,12 @@ footer {
 
   .overlay-mockup { margin-top: 40px; }
 }
+
+/* ── Uninstall page ─────────────────────────────────────────── */
+.uninstall-form { display: grid; gap: 14px; justify-items: start; margin-bottom: 40px; }
+.uninstall-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.uninstall-form legend { font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+.uninstall-form label { cursor: pointer; }
+.uninstall-form textarea { width: 100%; max-width: 560px; font: inherit; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; }
+.uninstall-form .btn:disabled { opacity: 0.6; cursor: default; }
+.uninstall-extra { position: absolute; left: -9999px; }
