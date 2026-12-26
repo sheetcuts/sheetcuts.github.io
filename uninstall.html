@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://sheetcuts-billing.vercel.app; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SheetCuts is uninstalled</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo">Sheet<span>Cuts</span></a>
+      <ul class="nav-links">
+        <li><a href="/#how-it-works">How it works</a></li>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+      <a href="https://chromewebstore.google.com/detail/sheetcuts/gdgindnabolfjpibpclidgkjghapodpd" target="_blank" rel="noopener" class="btn btn-primary">Add to Chrome</a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <h1>SheetCuts is uninstalled</h1>
+      <p>One question, if you have ten seconds. It&rsquo;s anonymous.</p>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="container">
+    <div class="page-content">
+      <form id="feedback" class="uninstall-form">
+        <fieldset>
+          <legend>What made you uninstall?</legend>
+          <label><input type="radio" name="reason" value="missing" required> It&rsquo;s missing a shortcut or feature I need</label>
+          <label><input type="radio" name="reason" value="broken"> Something didn&rsquo;t work</label>
+          <label><input type="radio" name="reason" value="price"> The price, or what the free plan includes</label>
+          <label><input type="radio" name="reason" value="unneeded"> I don&rsquo;t need it any more</label>
+          <label><input type="radio" name="reason" value="other_tool"> I switched to another tool</label>
+          <label><input type="radio" name="reason" value="other"> Something else</label>
+        </fieldset>
+        <label for="note">Anything you&rsquo;d like to add? (optional)</label>
+        <textarea id="note" name="note" rows="3" maxlength="500"></textarea>
+        <div class="uninstall-extra" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" class="btn btn-primary">Send</button>
+        <p id="status" role="status"></p>
+      </form>
+
+      <h2>Paying for SheetCuts Pro?</h2>
+      <p>Uninstalling doesn&rsquo;t cancel a subscription. Cancel it in the <a id="portal" href="https://billing.stripe.com/p/login/9B6cN565pgRz92k9BB0sU00">billing portal</a>, or email <a href="mailto:sheetcuts@gmail.com">sheetcuts@gmail.com</a> and we&rsquo;ll do it for you.</p>
+
+      <h2>Uninstalled by accident?</h2>
+      <p><a href="https://chromewebstore.google.com/detail/sheetcuts/gdgindnabolfjpibpclidgkjghapodpd">Add SheetCuts back</a> and sign in with the same Google account. Your plan is still there.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-logo">Sheet<span>Cuts</span></div>
+      <ul class="footer-links">
+        <li><a href="/onboarding">Get started</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="mailto:sheetcuts@gmail.com">Contact</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2026 SheetCuts. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="uninstall.js"></script>
+</body>
+</html>
